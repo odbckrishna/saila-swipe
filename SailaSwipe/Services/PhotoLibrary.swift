@@ -60,6 +60,19 @@ final class PhotoLibrary: ObservableObject {
         persist()
     }
 
+    /// Sends several photos to the bin at once (used by the duplicates screen).
+    func moveManyToBin(_ assets: [PHAsset]) {
+        var inBin = Set(bin.map(\.localIdentifier))
+        for asset in assets where !inBin.contains(asset.localIdentifier) {
+            queue.removeAll { $0.localIdentifier == asset.localIdentifier }
+            bin.append(asset)
+            history.append((asset, true))
+            inBin.insert(asset.localIdentifier)
+            reviewedCount += 1
+        }
+        persist()
+    }
+
     var canUndo: Bool { !history.isEmpty }
 
     func undo() {

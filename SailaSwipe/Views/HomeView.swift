@@ -38,6 +38,28 @@ struct HomeView: View {
                     QuestCard()
 
                     NavigationLink {
+                        DuplicatesView()
+                    } label: {
+                        HStack(spacing: 12) {
+                            Text("2×")
+                                .font(.system(size: 14, weight: .bold, design: .rounded))
+                                .foregroundStyle(theme.accent)
+                                .frame(width: 40, height: 40)
+                                .background(RoundedRectangle(cornerRadius: 10).fill(theme.soft))
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Duplicates").font(.system(size: 16, weight: .bold, design: .rounded)).foregroundStyle(Brand.ink)
+                                Text("Find similar shots and keep the best").font(.caption).foregroundStyle(Brand.muted)
+                            }
+                            Spacer()
+                            Image(systemName: "chevron.right").foregroundStyle(Brand.muted)
+                        }
+                        .padding(12)
+                        .background(RoundedRectangle(cornerRadius: 18).fill(.white))
+                        .overlay(RoundedRectangle(cornerRadius: 18).stroke(Brand.line, lineWidth: 2))
+                        .background(RoundedRectangle(cornerRadius: 18).fill(Color(hex: 0xE4E1D9)).offset(y: 4))
+                    }
+
+                    NavigationLink {
                         BinView()
                     } label: {
                         HStack {
