@@ -1,0 +1,23 @@
+name: SailaSwipe
+options:
+  bundleIdPrefix: com.sailaswipe
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  SailaSwipe:
+    type: application
+    platform: iOS
+    sources:
+      - SailaSwipe
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sailaswipe.app
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.9"
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Saila Swipe
+        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: "Saila Swipe shows your photos so you can choose which to keep and which to delete. Nothing leaves your iPhone."
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
